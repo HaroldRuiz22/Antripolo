@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse resorts, inns, and homestays in Antipolo, Rizal.">
+  <title>Antripolo | Accommodation Directory</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light sticky-top site-nav">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="#" id="brandHome">
+      <span class="brand-mark"><i class="bi bi-house-door-fill"></i></span>
+      <span>Antripolo</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About us</a></li><li class="nav-item"><a class="nav-link nav-cta" href="#discover">Accommodations</a></li>
+        <li class="nav-item"><button class="btn btn-outline-green btn-sm px-3" data-bs-toggle="modal" data-bs-target="#adminLoginModal"><i class="bi bi-person-lock me-1"></i> Admin</button></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header id="home" class="hero-section"><div class="hero-content"><div class="eyebrow">ACCOMMODATIONS IN ANTIPOLO CITY IN YOUR GRASPS</div><h1>EXPERIENCE THE<br>CITY OF PILGRIMAGE!</h1><a class="btn btn-green" href="#discover">SEE ACCOMMODATIONS</a></div><img class="suitcase" src="assets/181.webp" alt="Travel suitcase"><img class="camera" src="assets/155.webp" alt="Camera"><a class="know" href="#about"><strong>KNOW MORE →</strong><hr><span>Discover resorts, inns, and homestays!</span></a></header>
+<main>
+<section class="search-wrap" id="discover">
+  <div class="container">
+    <div class="search-panel">
+      <div class="row g-3 align-items-end">
+        <div class="col-lg-4 col-md-6">
+          <label class="form-label"><i class="bi bi-search me-1"></i> Search a place</label>
+          <input class="form-control" id="searchInput" placeholder="Name or keyword...">
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <label class="form-label">Accommodation type</label>
+          <select class="form-select" id="typeFilter">
+            <option value="">All types</option><option>Resort</option><option>Inn</option><option>Homestay</option>
+          </select>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <label class="form-label">Area</label>
+          <select class="form-select" id="areaFilter">
+            <option value="">All areas</option>
+          </select>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <label class="form-label">Min price (PHP)</label>
+          <input class="form-control" type="number" min="0" id="minPrice" placeholder="Min amount">
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <label class="form-label">Max price (PHP)</label>
+          <input class="form-control" type="number" min="0" id="maxPrice" placeholder="Max amount">
+        </div>
+      </div>
+      <div class="d-flex justify-content-between align-items-center mt-3 flex-wrap gap-2">
+        <small class="text-muted"><i class="bi bi-info-circle me-1"></i> Prices are indicative. Budget filters apply to PHP listings only. Confirm details directly.</small>
+        <button class="btn btn-green" id="searchBtn">Search</button><button class="btn btn-link text-green p-0 text-decoration-none" id="clearFilters">Clear filters <i class="bi bi-arrow-counterclockwise ms-1"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="listing-section section-pad">
+  <div class="container">
+    <div class="section-heading d-flex justify-content-between align-items-end flex-wrap gap-3 mb-4">
+      <div><div class="eyebrow dark"><span></span> THE DIRECTORY</div><h2>Places to <em>stay</em></h2><p class="mb-0 text-muted">Browse accommodations with indicative nightly prices.</p></div>
+      <div class="result-count"><strong id="resultCount">0</strong> accommodations found</div>
+    </div>
+    <div class="category-tabs" id="tabs"><button data-type="" class="selected">All</button><button data-type="Resort">Resorts</button><button data-type="Inn">Inns</button><button data-type="Homestay">Homestays</button><button data-type="favorite">Favorite</button></div><div class="row g-4" id="listingGrid"></div>
+    <div class="empty-state d-none" id="emptyState"><i class="bi bi-binoculars"></i><h4>No results found</h4><p>Try widening your price range or choosing another area.</p><button class="btn btn-green" id="emptyClear">Clear filters</button></div>
+  </div>
+</section>
+
+<section class="about-section section-pad" id="about"><div class="container"><h2 class="about-label">ABOUT US</h2><div class="about-layout"><div><article class="about-box"><h3>Your one-stop guide to stays in Antipolo, Rizal</h3><p>Planning a getaway to Antipolo shouldn't mean opening a dozen tabs. Resorts, inns, and homestays are scattered across social media pages, travel sites, and word of mouth, and prices are often missing or out of date. We built the Accommodation Directory for Antipolo to put them all in one place.</p></article><article class="about-box"><h3>What we do</h3><p>Browse accommodations across Antipolo, filter by price and location, and view photos, price ranges and contact numbers. Contact the owner directly. We do not handle bookings or payments.</p></article><article class="about-box"><h3>Information you can trust</h3><p>Listings are managed by our administrator. Each listing shows its last updated date. Listings that need checking are marked Needs Verification.</p></article><article class="about-box"><h3>Who it’s for</h3><p>Tourists exploring Antipolo • Pilgrims planning a visit • Families looking for a short weekend stay</p></article><article class="about-box"><h3>For owners</h3><p>Send your resort, inn or homestay details to our administrator to add your listing.</p></article><article class="about-box"><h3>Who we are</h3><p>Group 2 of ICS-01-304A, Institute of Computer Studies, Rizal Technological University.</p></article><article class="about-box"><h3>Meet the team</h3><p>Balong, Katheirene Claire R.<br>Cabrito, Nathaniel C.<br>De Vega, Pauline Jean M.<br>Lovedorial, Sean Allen G.<br>Roxas, Gzhean Aldric B.<br>Ruiz, Harold B.<br>Silverio, Gem Loren R.</p></article></div><img src="assets/433.webp" alt="RTU seal"></div></div></section>
+</main>
+
+<footer class="site-footer"><div class="container d-flex flex-wrap justify-content-between gap-2"><span><strong>stayantipolo</strong> · Accommodation Directory</span><span>Antipolo, Rizal · Visitor directory</span></div></footer>
+
+<!-- Details modal -->
+<div class="modal fade" id="detailsModal" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content detail-modal" id="detailsContent"></div></div></div>
+
+<!-- Admin login -->
+<div class="modal fade" id="adminLoginModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content admin-login">
+  <div class="modal-header border-0"><div><div class="eyebrow dark"><span></span> RESTRICTED ACCESS</div><h4 class="modal-title">Administrator login</h4></div><button class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body pt-0"><p class="text-muted small">Sign in to manage accommodation directory listings.</p>
+    <form id="loginForm"><label class="form-label">Email address</label><input class="form-control mb-3" type="email" id="adminEmail" required placeholder="admin@example.com"><label class="form-label">Password</label><input class="form-control mb-2" type="password" id="adminPassword" required placeholder="Enter password"><div class="form-text mb-3">Demo credentials: admin@antipolo.local / admin123</div><div class="alert alert-danger d-none" id="loginError">Incorrect email or password.</div><button class="btn btn-green w-100">Log in <i class="bi bi-arrow-right ms-1"></i></button></form>
+  </div>
+</div></div></div>
+
+<!-- Admin dashboard -->
+<div class="modal fade" id="adminModal" tabindex="-1"><div class="modal-dialog modal-fullscreen-lg-down modal-xl modal-dialog-centered"><div class="modal-content admin-shell">
+  <div class="admin-topbar"><div class="d-flex align-items-center gap-2"><span class="brand-mark"><i class="bi bi-house-door-fill"></i></span><div><strong>Antripolo Admin</strong><small class="d-block">Directory management</small></div></div><div class="d-flex gap-2"><button class="btn btn-light btn-sm" id="logoutBtn"><i class="bi bi-box-arrow-right me-1"></i> Log out</button><button class="btn-close" data-bs-dismiss="modal"></button></div></div>
+  <div class="p-4 p-lg-5">
+    <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4"><div><div class="eyebrow dark"><span></span> CONTROL PANEL</div><h2 class="mb-1">Manage <em>listings</em></h2><p class="text-muted mb-0">Keep accommodation details accurate and up to date.</p></div><button class="btn btn-green" id="addListingBtn"><i class="bi bi-plus-lg me-1"></i> Add listing</button></div>
+    <div class="row g-3 mb-4" id="adminStats"></div>
+    <div class="admin-table-wrap"><div class="d-flex justify-content-between align-items-center p-3 flex-wrap gap-2"><strong>All accommodations</strong><input class="form-control form-control-sm table-search" id="adminSearch" placeholder="Search listings..."></div><div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Accommodation</th><th>Type</th><th>Area</th><th>Price range</th><th>Last updated</th><th>Status</th><th class="text-end">Actions</th></tr></thead><tbody id="adminTableBody"></tbody></table></div></div>
+    <p class="small text-muted mt-3 mb-0"><i class="bi bi-shield-check me-1"></i> Only the administrator can add, edit, or remove listings. Visitor contact is handled directly with owners.</p>
+  </div>
+</div></div></div>
+
+<!-- Add/edit listing modal -->
+<div class="modal fade" id="listingFormModal" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content admin-login">
+  <div class="modal-header border-0"><div><div class="eyebrow dark"><span></span> DIRECTORY ENTRY</div><h4 class="modal-title" id="listingFormTitle">Add accommodation</h4></div><button class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body pt-0"><form id="listingForm" class="row g-3">
+    <input type="hidden" id="listingId">
+    <div class="col-md-7"><label class="form-label">Accommodation name *</label><input class="form-control" id="fName" required></div>
+    <div class="col-md-5"><label class="form-label">Type *</label><select class="form-select" id="fType" required><option value="">Select type</option><option>Resort</option><option>Inn</option><option>Homestay</option></select></div>
+    <div class="col-md-6"><label class="form-label">Location / area *</label><input class="form-control" id="fArea" required placeholder="e.g. San Roque"></div>
+    <div class="col-md-3"><label class="form-label">Starting price</label><input class="form-control" type="number" min="0" step="0.01" id="fMin"></div>
+    <div class="col-md-3"><label class="form-label">Maximum price (optional)</label><input class="form-control" type="number" min="0" step="0.01" id="fMax"></div>
+    <div class="col-md-3"><label class="form-label">Currency</label><select class="form-select" id="fCurrency"><option value="PHP">PHP (₱)</option><option value="USD">USD (US$)</option></select></div>
+    <div class="col-md-3"><label class="form-label">Contact number</label><input class="form-control" id="fPhone" placeholder="Not provided"></div>
+    <div class="col-md-6"><label class="form-label">Photo URL</label><input class="form-control" type="url" id="fImage" placeholder="https://..."></div>
+    <div class="col-12"><label class="form-label">Short description</label><textarea class="form-control" rows="3" id="fDescription" placeholder="A short overview of the accommodation..."></textarea></div>
+    <div class="col-12 d-flex justify-content-end gap-2 pt-2"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button><button class="btn btn-green">Save listing</button></div>
+  </form></div>
+</div></div></div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3"><div id="appToast" class="toast" role="alert"><div class="toast-header"><i class="bi bi-check-circle-fill text-success me-2"></i><strong class="me-auto">Antripolo</strong><button class="btn-close" data-bs-dismiss="toast"></button></div><div class="toast-body" id="toastMessage">Changes saved.</div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
